@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+</head>
+<body>
+    <h2>Random Joke Generator</h2>
+    <p id="joke">Want to hear a joke? Click the button!</p>
+    <button id="jokeBtn">Get Joke</button>
+    
+    <script>
+        const joke = document.getElementById("joke");
+        const jokeBtn = document.getElementById("jokeBtn");
+        
+        async function getJoke(){
+            joke.textContent="Loading joke..."
+            
+            try{
+                let response = await fetch("https://v2.jokeapi.dev/joke/Any?safe-mode&type=single");
+                let data = await response.json();
+                
+                joke.textContent = data.joke;
+            } catch(error){
+                joke.textContent="Couldn't load a joke. Please try again.";
+            }
+        }
+        jokeBtn.addEventListener("click",getJoke);
+    </script>
+</body>
+</html>
